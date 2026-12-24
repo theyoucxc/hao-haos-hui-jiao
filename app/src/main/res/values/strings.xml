@@ -3,4 +3,7 @@
     <string name="app_name">该睡了</string>
     <string name="accessibility_label">该睡了（睡眠锁定）</string>
     <string name="accessibility_description">用于在设定的睡眠时间点自动息屏锁定手机：执行系统锁屏动作，仅在锁定时刻触发，不读取、不保存屏幕内容。</string>
+    <string name="channel_remind">睡眠提醒</string>
+    <string name="channel_handoff">媒体接力</string>
+    <string name="channel_close">到点关闭</string>
 </resources>

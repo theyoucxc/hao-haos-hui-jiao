@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import com.sleeplock.app.AppServices
 import com.sleeplock.core.enforce.LockController
 import com.sleeplock.core.media.MediaGate
@@ -48,7 +49,7 @@ class AlarmReceiver : BroadcastReceiver() {
         try {
             if (Build.VERSION.SDK_INT >= 31) {
                 val vm = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as android.os.VibratorManager
-                vm.vibrate(android.os.VibrationEffect.createOneShot(400, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+                vm.vibrate(android.os.CombinedVibration.createParallel(android.os.VibrationEffect.createOneShot(400, android.os.VibrationEffect.DEFAULT_AMPLITUDE)))
             } else {
                 @Suppress("DEPRECATION")
                 val v = context.getSystemService(Context.VIBRATOR_SERVICE) as android.os.Vibrator

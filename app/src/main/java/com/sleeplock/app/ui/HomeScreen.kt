@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -75,8 +76,7 @@ fun HomeScreen(onNavigate: (String) -> Unit) {
         if (plans.isEmpty()) {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                 Text(
-                    "还没有作息计划，点右上角添加
-设定关闭时间后，到点会自动息屏锁机",
+                    "还没有作息计划，点右上角添加\n设定关闭时间后，到点会自动息屏锁机",
                     Modifier.padding(20.dp),
                     color = Color.Gray,
                     fontSize = 13.sp,
@@ -211,7 +211,7 @@ private fun HandoffBanner(onCancel: () -> Unit) {
 }
 
 @Composable
-private fun NavButton(label: String, onClick: () -> Unit) {
+private fun RowScope.NavButton(label: String, onClick: () -> Unit) {
     OutlinedButton(onClick = onClick, modifier = Modifier.weight(1f).height(42.dp)) {
         Text(label, fontSize = 13.sp)
     }

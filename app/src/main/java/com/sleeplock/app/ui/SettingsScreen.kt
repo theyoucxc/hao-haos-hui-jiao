@@ -71,7 +71,7 @@ fun SettingsScreen(onBack: () -> Unit) {
     var color by remember { mutableLongStateOf(settings.emergencyColor) }
     var limit by remember { mutableIntStateOf(settings.emergencyLimit) }
     var showRemaining by remember { mutableStateOf(settings.emergencyShowRemaining) }
-    var quotes by remember { mutableStateOf(settings.quotes.toList()) }
+    var quotes by remember { mutableStateOf(AppServices.quotes.quotes.toList()) }
     var newQuote by remember { mutableStateOf("") }
     var bgUri by remember { mutableStateOf(settings.backgroundImage) }
     var accEnabled by remember { mutableStateOf(SleepLockAccessibilityService.isEnabled(context)) }
@@ -234,8 +234,8 @@ fun SettingsScreen(onBack: () -> Unit) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("· " + q, fontSize = 13.sp, modifier = Modifier.weight(1f))
                         TextButton(onClick = {
-                            settings.remove(q)
-                            quotes = settings.quotes.toList()
+                            AppServices.quotes.remove(q)
+                            quotes = AppServices.quotes.quotes.toList()
                         }) { Text("删除", color = Color(0xFFE53935)) }
                     }
                 }
@@ -251,9 +251,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                     Spacer(Modifier.width(8.dp))
                     Button(onClick = {
                         if (newQuote.isNotBlank()) {
-                            settings.add(newQuote)
+                            AppServices.quotes.add(newQuote)
                             newQuote = ""
-                            quotes = settings.quotes.toList()
+                            quotes = AppServices.quotes.quotes.toList()
                         }
                     }) { Text("添加") }
                 }
@@ -264,7 +264,7 @@ fun SettingsScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun SectionTitle(title: String) {
+fun SectionTitle(title: String) {
     Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
     Spacer(Modifier.height(6.dp))
 }

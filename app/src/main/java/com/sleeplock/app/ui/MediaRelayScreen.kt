@@ -102,9 +102,7 @@ fun MediaRelayScreen(onBack: () -> Unit) {
         Spacer(Modifier.height(12.dp))
 
         Text(
-            "1. 先打开你想听的 App，播好内容
-2. 关闭手机后 3 分钟内完成接力设置
-3. 到点自动暂停媒体并息屏锁机",
+            "1. 先打开你想听的 App，播好内容\n2. 关闭手机后 3 分钟内完成接力设置\n3. 到点自动暂停媒体并息屏锁机",
             color = Color.Gray,
             fontSize = 13.sp,
             lineHeight = 20.sp,

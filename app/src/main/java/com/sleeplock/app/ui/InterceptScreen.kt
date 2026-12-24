@@ -64,8 +64,12 @@ import com.sleeplock.core.enforce.BlockadeState
 import com.sleeplock.core.enforce.EmergencyPolicy
 import com.sleeplock.core.enforce.EmergencyStyle
 import com.sleeplock.core.enforce.LockController
+import com.sleeplock.core.task.ChoiceItem
 import com.sleeplock.core.task.CustomQuestion
+import com.sleeplock.core.task.FillItem
+import com.sleeplock.core.task.MathItem
 import com.sleeplock.core.task.TaskItem
+import com.sleeplock.core.task.WordItem
 import com.sleeplock.core.task.TaskSession
 import kotlinx.coroutines.delay
 import java.time.LocalTime
@@ -255,15 +259,15 @@ private fun TaskCard(item: TaskItem, cooldown: Int, onSubmit: (String) -> Unit) 
             )
             Spacer(Modifier.height(16.dp))
             when (item) {
-                is TaskItem.MathItem -> AnswerInput(item.inputHint, cooldown, onSubmit)
-                is TaskItem.WordItem ->
-                    if (item.options.isNotEmpty() && item.mode == TaskItem.WordItem.Mode.WORD_TO_MEANING) {
+                is MathItem -> AnswerInput(item.inputHint, cooldown, onSubmit)
+                is WordItem ->
+                    if (item.options.isNotEmpty() && item.mode == WordItem.Mode.WORD_TO_MEANING) {
                         OptionGrid(item.options, cooldown, onSubmit)
                     } else {
                         AnswerInput(item.inputHint, cooldown, onSubmit)
                     }
-                is TaskItem.ChoiceItem -> OptionGrid(item.question.options, cooldown, onSubmit)
-                is TaskItem.FillItem -> AnswerInput(item.inputHint, cooldown, onSubmit)
+                is ChoiceItem -> OptionGrid(item.question.options, cooldown, onSubmit)
+                is FillItem -> AnswerInput(item.inputHint, cooldown, onSubmit)
             }
         }
     }
@@ -349,8 +353,7 @@ private fun EmergencyArea(
                     .clickable { onTrigger() },
                 contentAlignment = Alignment.Center,
             ) {
-                Text("紧急
-出口", color = Color.White, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+                Text("紧急出口", color = Color.White, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
             }
             EmergencyStyle.TAP_CORNER -> Box(
                 modifier = Modifier.size(64.dp).clip(CircleShape)
@@ -360,8 +363,7 @@ private fun EmergencyArea(
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Text("双击
-此处", color = Color(policy.colorArgb.toInt()), fontSize = 13.sp, textAlign = TextAlign.Center)
+                Text("双击此处", color = Color(policy.colorArgb.toInt()), fontSize = 13.sp, textAlign = TextAlign.Center)
             }
             EmergencyStyle.SLIDE -> SlideRelease(Color(policy.colorArgb.toInt()), onTrigger)
         }

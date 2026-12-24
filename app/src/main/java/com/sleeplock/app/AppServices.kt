@@ -9,6 +9,7 @@ import android.view.KeyEvent
 import com.sleeplock.app.data.AppDb
 import com.sleeplock.app.data.QuoteStore
 import com.sleeplock.app.data.SettingsStore
+import com.sleeplock.app.service.HandoffNotifier
 import com.sleeplock.app.service.MainActivityHooks
 import com.sleeplock.app.service.ReminderScheduler
 import com.sleeplock.core.enforce.BlockadeEngine
@@ -103,11 +104,8 @@ object AppServices {
         } catch (t: Throwable) {
             // 资源缺失时忽略
         }
-        val imported = settings.importedWords.joinToString("
-")
-        val text = lines.joinToString("
-") + "
-" + imported
+        val imported = settings.importedWords.joinToString("\n")
+        val text = lines.joinToString("\n") + "\n" + imported
         val bank = WordBank(WordListParser.parseTxt(text))
         cachedBank = bank
         return bank
