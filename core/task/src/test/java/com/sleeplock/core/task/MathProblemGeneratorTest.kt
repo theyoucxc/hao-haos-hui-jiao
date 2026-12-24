@@ -39,8 +39,12 @@ class MathProblemGeneratorTest {
         repeat(300) {
             val p = MathProblemGenerator.generate(MathDifficulty.HARD, rng)
             if (p.prompt.contains("x²")) {
-                val root = sqrt(p.answer.toDouble())
-                assertEquals(root.toInt().toDouble(), root, 0.0001)
+                val ns = p.answer.toIntOrNull()
+                assertTrue("answer not integer: prompt=" + p.prompt + " answer=" + p.answer, ns != null)
+                val n = ns!!
+                val root = sqrt(n.toDouble())
+                val rounded = root.roundToInt()
+                assertEquals("not a perfect square: prompt=" + p.prompt + " answer=" + p.answer + " root=" + root, rounded.toDouble(), root, 0.0001)
             }
         }
     }
