@@ -23,7 +23,7 @@ object MathAnswerMatcher {
 
     /** 把 “2/3”“14.0”“-5” 转成 BigDecimal；非数值返回 null。 */
     private fun toValue(s: String): BigDecimal? {
-        val t = s.trim().replace(' ', "").replace('，', '.').replace('：', '/').replace(':', "/")
+        val t = s.trim().replace(" ", "").replace('，', '.').replace('：', '/').replace(":", "/")
         val parts = t.split("/")
         return try {
             if (parts.size == 2) {

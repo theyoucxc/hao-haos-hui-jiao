@@ -30,8 +30,7 @@ object WordListParser {
     fun parseDocx(bytes: ByteArray): List<Word> {
         val xml = extractDocxText(bytes) ?: return emptyList()
         val text = xml
-            .replace(Regex("""</w:p>"""), "
-")
+            .replace(Regex("""</w:p>"""), "\n")
             .replace(Regex("""<[^>]+>"""), "")
             .replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
         return parseTxt(text)
