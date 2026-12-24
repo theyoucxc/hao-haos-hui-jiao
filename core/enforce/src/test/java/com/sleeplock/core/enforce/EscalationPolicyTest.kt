@@ -17,7 +17,7 @@ class EscalationPolicyTest {
     fun oneBreachNightKeepsTier() {
         assertEquals(
             BlockadeTier.TIER_2,
-            EscalationPolicy.nextTier(BlockadeTier.TIER_2, 1, 3),
+            EscalationPolicy.nextTier(BlockadeTier.TIER_2, 1, 0),
         )
     }
 
