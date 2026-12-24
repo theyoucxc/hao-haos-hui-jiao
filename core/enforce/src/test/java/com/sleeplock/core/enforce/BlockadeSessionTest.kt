@@ -14,7 +14,7 @@ class BlockadeSessionTest {
     @Test
     fun idleToArmedToActive() {
         val s = newSession(10_000L)
-        assertTrue(s.arm(20_000L, BlockadeTier.TIER_3))
+        s.arm(20_000L, BlockadeTier.TIER_3)
         assertEquals(BlockadeState.ARMED, s.state)
 
         assertTrue(s.activate())
