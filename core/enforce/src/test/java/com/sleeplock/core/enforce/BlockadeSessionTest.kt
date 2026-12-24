@@ -12,7 +12,7 @@ class BlockadeSessionTest {
         BlockadeSession(nowMillis = { now })
 
     @Test
-    fun 'idle to armed to active'() {
+    fun idleToArmedToActive() {
         val s = newSession(10_000L)
         assertTrue(s.arm(20_000L, BlockadeTier.TIER_3))
         assertEquals(BlockadeState.ARMED, s.state)
@@ -22,7 +22,7 @@ class BlockadeSessionTest {
     }
 
     @Test
-    fun 'late minutes measure whole minutes after close'() {
+    fun lateMinutesMeasureWholeMinutesAfterClose() {
         val s = BlockadeSession(nowMillis = { 8_000L })
         s.arm(closeAt = 0L, tier = BlockadeTier.TIER_2)
         s.activate()
@@ -31,7 +31,7 @@ class BlockadeSessionTest {
     }
 
     @Test
-    fun 'late minutes accumulate to full minutes'() {
+    fun lateMinutesAccumulateToFullMinutes() {
         val s = BlockadeSession(nowMillis = { 130_000L })
         s.arm(closeAt = 0L, tier = BlockadeTier.TIER_2)
         s.activate()
@@ -40,7 +40,7 @@ class BlockadeSessionTest {
     }
 
     @Test
-    fun 'unlock before close has zero late minutes'() {
+    fun unlockBeforeCloseHasZeroLateMinutes() {
         val s = BlockadeSession(nowMillis = { 5_000L })
         s.arm(closeAt = 10_000L, tier = BlockadeTier.TIER_1)
         s.activate()
@@ -48,7 +48,7 @@ class BlockadeSessionTest {
     }
 
     @Test
-    fun 'complete success settles once'() {
+    fun completeSuccessSettlesOnce() {
         val s = newSession(15_000L)
         s.arm(0L, BlockadeTier.TIER_2)
         s.activate()
@@ -60,7 +60,7 @@ class BlockadeSessionTest {
     }
 
     @Test
-    fun 'emergency bypass records breach'() {
+    fun emergencyBypassRecordsBreach() {
         val s = newSession(15_000L)
         s.arm(0L, BlockadeTier.TIER_2)
         s.activate()
@@ -70,7 +70,7 @@ class BlockadeSessionTest {
     }
 
     @Test
-    fun 'cannot settle while armed'() {
+    fun cannotSettleWhileArmed() {
         val s = newSession(15_000L)
         s.arm(0L, BlockadeTier.TIER_1)
         assertFalse(s.completeSuccess())
@@ -78,7 +78,7 @@ class BlockadeSessionTest {
     }
 
     @Test
-    fun 'reset clears everything'() {
+    fun resetClearsEverything() {
         val s = newSession(15_000L)
         s.arm(0L, BlockadeTier.TIER_3)
         s.activate()

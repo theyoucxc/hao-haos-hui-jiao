@@ -6,7 +6,7 @@ import org.junit.Test
 class EscalationPolicyTest {
 
     @Test
-    fun 'two breach nights escalate one tier'() {
+    fun twoBreachNightsEscalateOneTier() {
         assertEquals(
             BlockadeTier.TIER_3,
             EscalationPolicy.nextTier(BlockadeTier.TIER_2, 2, 0),
@@ -14,7 +14,7 @@ class EscalationPolicyTest {
     }
 
     @Test
-    fun 'one breach night keeps tier'() {
+    fun oneBreachNightKeepsTier() {
         assertEquals(
             BlockadeTier.TIER_2,
             EscalationPolicy.nextTier(BlockadeTier.TIER_2, 1, 3),
@@ -22,7 +22,7 @@ class EscalationPolicyTest {
     }
 
     @Test
-    fun 'three success nights drop one tier'() {
+    fun threeSuccessNightsDropOneTier() {
         assertEquals(
             BlockadeTier.TIER_1,
             EscalationPolicy.nextTier(BlockadeTier.TIER_2, 0, 3),
@@ -30,7 +30,7 @@ class EscalationPolicyTest {
     }
 
     @Test
-    fun 'breach takes priority over success'() {
+    fun breachTakesPriorityOverSuccess() {
         assertEquals(
             BlockadeTier.TIER_3,
             EscalationPolicy.nextTier(BlockadeTier.TIER_2, 2, 5),
@@ -38,7 +38,7 @@ class EscalationPolicyTest {
     }
 
     @Test
-    fun 'top tier cannot escalate further'() {
+    fun topTierCannotEscalateFurther() {
         assertEquals(
             BlockadeTier.TIER_3,
             EscalationPolicy.nextTier(BlockadeTier.TIER_3, 2, 0),
@@ -46,7 +46,7 @@ class EscalationPolicyTest {
     }
 
     @Test
-    fun 'bottom tier cannot drop further'() {
+    fun bottomTierCannotDropFurther() {
         assertEquals(
             BlockadeTier.TIER_1,
             EscalationPolicy.nextTier(BlockadeTier.TIER_1, 0, 9),
@@ -54,7 +54,7 @@ class EscalationPolicyTest {
     }
 
     @Test
-    fun 'escalation disabled keeps tier'() {
+    fun escalationDisabledKeepsTier() {
         assertEquals(
             BlockadeTier.TIER_2,
             EscalationPolicy.nextTier(BlockadeTier.TIER_2, 2, 3, escalationEnabled = false),

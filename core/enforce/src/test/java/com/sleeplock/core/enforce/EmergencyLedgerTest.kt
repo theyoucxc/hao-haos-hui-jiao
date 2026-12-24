@@ -11,7 +11,7 @@ class EmergencyLedgerTest {
     private val policy = EmergencyPolicy()
 
     @Test
-    fun 'respects daily limit'() {
+    fun respectsDailyLimit() {
         var date = LocalDate.of(2026, 1, 1)
         val ledger = EmergencyLedger { date }
 
@@ -26,7 +26,7 @@ class EmergencyLedgerTest {
     }
 
     @Test
-    fun 'resets on new day'() {
+    fun resetsOnNewDay() {
         var date = LocalDate.of(2026, 1, 1)
         val ledger = EmergencyLedger { date }
         repeat(3) { ledger.recordUse(policy) }
@@ -38,7 +38,7 @@ class EmergencyLedgerTest {
     }
 
     @Test
-    fun 'custom limit'() {
+    fun customLimit() {
         val one = EmergencyPolicy(dailyLimit = 1)
         val ledger = EmergencyLedger { LocalDate.of(2026, 1, 1) }
         assertTrue(ledger.recordUse(one))
