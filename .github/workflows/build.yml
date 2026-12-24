@@ -1,0 +1,60 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Unit tests (task / enforce engine)
+        run: gradle :core:task:testDebugUnitTest :core:enforce:testDebugUnitTest
+      - name: Build APKs (debug installable + release unsigned)
+        run: gradle :app:assembleDebug :app:assembleRelease
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sleeplock-apks
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: Attach APKs to GitHub Release (tag pushes only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SleepLock v0.1.0 · 该睡了 — 初版发布
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release-unsigned.apk
+          body: |
+            SleepLock「该睡了」v0.1.0 —— 到点就息屏锁机、做任务才能解锁的睡眠强制闹钟（Android 8.0+ / API 26+）。
+
+            ## 当前功能
+            - 到点息屏锁机（不关机）：无障碍一键锁屏为主通道，设备管理员为备用通道
+            - 任务式解锁：答对数学题 / 单词题才能继续用手机（t1 劝退 / t2 / t3 三档强度，可自动递进）
+            - 「再玩 5 分钟」：300 秒全屏倒计时，到点自动重新锁屏
+            - 紧急出口：大红按钮 / 双击角落 / 滑动三种款式，每日可用次数可配（0–10）
+            - 媒体接力：到点自动暂停并锁屏（哔哩哔哩 / 网易云 / QQ 音乐 / 喜马拉雅 / 小宇宙 / YouTube / Spotify），本地播放器支持播完当前曲目再锁
+            - 闹钟：多计划 + 按星期重复 + 提前 N 分钟静默提醒 + 到点纯息屏（不关机）
+            - 作息报告：昨日锁定次数 / 晚睡分钟 / 连续达标天数
+            - 离线词库：内置 848 词，支持导入 txt / csv / docx；另附 7 套可下载词表（小学→考研）
+            - 深色界面、月亮挂锁图标、MIT 开源
+
+            ## 资源说明
+            - **app-debug.apk**：可直接安装试用
+            - **app-release-unsigned.apk**：未签名 release 包（仅存档，正式签名版后续发布）
