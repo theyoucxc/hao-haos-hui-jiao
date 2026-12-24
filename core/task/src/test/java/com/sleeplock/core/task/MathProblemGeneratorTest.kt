@@ -3,6 +3,7 @@ package com.sleeplock.core.task
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlin.random.Random
 
@@ -39,12 +40,12 @@ class MathProblemGeneratorTest {
         repeat(300) {
             val p = MathProblemGenerator.generate(MathDifficulty.HARD, rng)
             if (p.prompt.contains("x²")) {
-                val ns = p.answer.toIntOrNull()
-                assertTrue("answer not integer: prompt=" + p.prompt + " answer=" + p.answer, ns != null)
-                val n = ns!!
-                val root = sqrt(n.toDouble())
-                val rounded = root.roundToInt()
-                assertEquals("not a perfect square: prompt=" + p.prompt + " answer=" + p.answer + " root=" + root, rounded.toDouble(), root, 0.0001)
+                val n = Regex("""x² = (\d+)""").find(p.prompt)?.groupValues?.get(1)?.toIntOrNull()
+                assertTrue("prompt lacks square number: " + p.prompt, n != null)
+                val root = sqrt(n!!.toDouble())
+                val r = root.roundToInt()
+                assertEquals("square is not perfect: prompt=" + p.prompt, r.toDouble(), root, 0.0001)
+                assertEquals("answer must equal sqrt: prompt=" + p.prompt + " answer=" + p.answer, r.toString(), p.answer)
             }
         }
     }
